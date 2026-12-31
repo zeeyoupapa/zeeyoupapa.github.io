@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무료 웹 도구 모음 — zeeyoupapa</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
+@media(prefers-color-scheme:dark){body{background:#12161c;color:#eef2f6}.card{background:#1b222c!important;border-color:#2d3745!important}input,select,textarea{background:#12161c!important;color:#eef2f6!important;border-color:#3a4656!important}.result{background:#14251f!important}}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#667085;margin:0 0 18px}.card{background:#fff;border:1px solid #dde3ea;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}textarea{min-height:130px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#475569}
+.result{background:#ecfdf5;border-radius:12px;padding:14px;margin-top:16px;white-space:pre-line;font-size:16px}.big{font-size:30px;font-weight:800;text-align:center;padding:12px}.note{font-size:13px;color:#667085}a{color:#0f766e}
+.tool{display:block;text-decoration:none;color:inherit}.tool b{font-size:17px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<p style="margin:0 0 6px;font-size:14px"><a href="../index.html">← zeeyoupapa 쇼룸으로 돌아가기</a></p><h1>무료 웹 도구 모음</h1><p class="sub">오프라인에서도 열리는 단일 파일 도구 19종입니다. 검색하거나 카테고리를 선택하세요.</p>
+<label for="q">도구 검색</label><input id="q" type="search" placeholder="예: 마진, 타이머, 부가세">
+<label for="cat">카테고리</label><select id="cat"><option value="">전체</option><option>돈·사업</option><option>생활</option><option>건강·운동</option><option>콘텐츠</option><option>보안·디자인</option></select>
+<div id="list"><a class="card tool" data-cat="돈·사업" data-name="마진율·판매가·수수료 역산기 tool01_margin_calculator.html" href="tool01_margin_calculator.html"><span class="tag">돈·사업</span><br><b>마진율·판매가·수수료 역산기</b><br><span class="sub">원가와 목표 마진율로 판매가를 역산하고 수수료 차감 후 이익을 확인합니다.</span></a>
+<a class="card tool" data-cat="돈·사업" data-name="시급·일급·월급·연봉 상호 변환기 tool02_wage_converter.html" href="tool02_wage_converter.html"><span class="tag">돈·사업</span><br><b>시급·일급·월급·연봉 상호 변환기</b><br><span class="sub">시급 기준으로 일급·주급·월급·연봉을 환산합니다.</span></a>
+<a class="card tool" data-cat="돈·사업" data-name="할부·복리·적금 만기 이자 계산기 tool03_interest_calculator.html" href="tool03_interest_calculator.html"><span class="tag">돈·사업</span><br><b>할부·복리·적금 만기 이자 계산기</b><br><span class="sub">원금·월납입·연이율·기간으로 복리 만기액과 할부 월납입액을 계산합니다.</span></a>
+<a class="card tool" data-cat="돈·사업" data-name="할인율·체감가·용량당 가성비 비교기 tool04_discount_compare.html" href="tool04_discount_compare.html"><span class="tag">돈·사업</span><br><b>할인율·체감가·용량당 가성비 비교기</b><br><span class="sub">두 상품의 할인 후 가격과 단위당 가격을 비교합니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="인원수 더치페이·캠핑 정산기 tool05_dutchpay_splitter.html" href="tool05_dutchpay_splitter.html"><span class="tag">생활</span><br><b>인원수 더치페이·캠핑 정산기</b><br><span class="sub">총액을 인원수로 나누고 100원 단위 올림 정산액을 계산합니다.</span></a>
+<a class="card tool" data-cat="건강·운동" data-name="러닝 페이스·완주 시간 예측기 tool06_running_pace.html" href="tool06_running_pace.html"><span class="tag">건강·운동</span><br><b>러닝 페이스·완주 시간 예측기</b><br><span class="sub">거리와 목표 시간으로 페이스를, 페이스로 완주 시간을 예측합니다.</span></a>
+<a class="card tool" data-cat="건강·운동" data-name="인터벌/HIIT/웨이트 휴식 타이머 tool07_interval_timer.html" href="tool07_interval_timer.html"><span class="tag">건강·운동</span><br><b>인터벌/HIIT/웨이트 휴식 타이머</b><br><span class="sub">운동·휴식 라운드를 반복하고 단계 전환 시 비프음을 냅니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="뽀모도로 집중 타이머+할 일 tool08_pomodoro_todo.html" href="tool08_pomodoro_todo.html"><span class="tag">생활</span><br><b>뽀모도로 집중 타이머+할 일</b><br><span class="sub">집중·휴식 타이머와 할 일 목록을 함께 관리합니다.</span></a>
+<a class="card tool" data-cat="콘텐츠" data-name="글자수·바이트·공백제외 카운터 tool09_text_counter.html" href="tool09_text_counter.html"><span class="tag">콘텐츠</span><br><b>글자수·바이트·공백제외 카운터</b><br><span class="sub">글자수, 공백 제외, 단어수, UTF-8 바이트를 셉니다.</span></a>
+<a class="card tool" data-cat="콘텐츠" data-name="SEO 메타태그·제목 길이 미리보기 tool10_seo_meta_preview.html" href="tool10_seo_meta_preview.html"><span class="tag">콘텐츠</span><br><b>SEO 메타태그·제목 길이 미리보기</b><br><span class="sub">제목·설명 길이를 점검하고 메타태그 코드를 생성합니다.</span></a>
+<a class="card tool" data-cat="콘텐츠" data-name="UTM 링크 빌더 tool11_utm_builder.html" href="tool11_utm_builder.html"><span class="tag">콘텐츠</span><br><b>UTM 링크 빌더</b><br><span class="sub">캠페인 파라미터가 붙은 링크를 만듭니다. 입력한 주소는 전송되지 않습니다.</span></a>
+<a class="card tool" data-cat="보안·디자인" data-name="안전한 비밀번호 생성기 tool12_password_generator.html" href="tool12_password_generator.html"><span class="tag">보안·디자인</span><br><b>안전한 비밀번호 생성기</b><br><span class="sub">브라우저 내장 난수로 로컬에서만 비밀번호를 생성합니다.</span></a>
+<a class="card tool" data-cat="보안·디자인" data-name="컬러 팔레트·대비(WCAG) 체커 tool13_color_palette_wcag.html" href="tool13_color_palette_wcag.html"><span class="tag">보안·디자인</span><br><b>컬러 팔레트·대비(WCAG) 체커</b><br><span class="sub">전경·배경 색상 대비율과 WCAG 기준 통과 여부를 확인합니다.</span></a>
+<a class="card tool" data-cat="보안·디자인" data-name="SVG 패턴 미리보기 tool14_svg_pattern_preview.html" href="tool14_svg_pattern_preview.html"><span class="tag">보안·디자인</span><br><b>SVG 패턴 미리보기</b><br><span class="sub">텍스트를 해시해 오프라인 SVG 패턴을 만듭니다. 실제 QR 인코딩이 아니며 스캔되지 않습니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="날짜 D-Day·근무일수 계산기 tool15_dday_workdays.html" href="tool15_dday_workdays.html"><span class="tag">생활</span><br><b>날짜 D-Day·근무일수 계산기</b><br><span class="sub">두 날짜 사이 일수와 주말 제외 근무일수를 계산합니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="평수/㎡/ft²·무게·온도 단위 변환기 tool16_unit_converter.html" href="tool16_unit_converter.html"><span class="tag">생활</span><br><b>평수/㎡/ft²·무게·온도 단위 변환기</b><br><span class="sub">면적·무게·온도를 서로 변환합니다.</span></a>
+<a class="card tool" data-cat="돈·사업" data-name="사업자 부가세 10% 포함/제외 계산기 tool17_vat_calculator.html" href="tool17_vat_calculator.html"><span class="tag">돈·사업</span><br><b>사업자 부가세 10% 포함/제외 계산기</b><br><span class="sub">공급가액과 부가세 포함 금액을 서로 계산합니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="전세 vs 월세 단순 비교 계산기 tool18_jeonse_vs_rent.html" href="tool18_jeonse_vs_rent.html"><span class="tag">생활</span><br><b>전세 vs 월세 단순 비교 계산기</b><br><span class="sub">보증금 기회비용과 월세를 비교하는 단순 계산입니다. 대출·세금·시세 변동은 제외합니다.</span></a>
+<a class="card tool" data-cat="생활" data-name="자동차 유류비·주행거리 비용 계산기 tool19_fuel_cost.html" href="tool19_fuel_cost.html"><span class="tag">생활</span><br><b>자동차 유류비·주행거리 비용 계산기</b><br><span class="sub">거리·연비·유가로 예상 유류비를 계산합니다.</span></a></div><p class="note" id="count"></p></main>
+<script>const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0};
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'0';
+const fmt2=n=>isFinite(n)?(Math.round(n*100)/100).toLocaleString('ko-KR'):'0';
+const KEY='webtools_'+location.pathname.split('/').pop();
+function save(){try{const o={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)o[e.id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(o).forEach(k=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}})}catch(e){}}
+document.addEventListener('input',()=>{save();if(typeof calc==='function')calc()});
+document.addEventListener('change',()=>{save();if(typeof calc==='function')calc()});
+
+function calc(){const q=($('q').value||'').trim().toLowerCase();const cat=$('cat').value;let n=0;document.querySelectorAll('.tool').forEach(el=>{const ok=(!q||el.dataset.name.toLowerCase().includes(q))&&(!cat||el.dataset.cat===cat);el.style.display=ok?'block':'none';if(ok)n++});$('count').textContent=n+'개 도구 표시 중'}
+restore();calc();
+</script></body></html>

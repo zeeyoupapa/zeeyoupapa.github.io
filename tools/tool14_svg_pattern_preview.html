@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG 패턴 미리보기</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
+@media(prefers-color-scheme:dark){body{background:#12161c;color:#eef2f6}.card{background:#1b222c!important;border-color:#2d3745!important}input,select,textarea{background:#12161c!important;color:#eef2f6!important;border-color:#3a4656!important}.result{background:#14251f!important}}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#667085;margin:0 0 18px}.card{background:#fff;border:1px solid #dde3ea;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}textarea{min-height:130px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#475569}
+.result{background:#ecfdf5;border-radius:12px;padding:14px;margin-top:16px;white-space:pre-line;font-size:16px}.big{font-size:30px;font-weight:800;text-align:center;padding:12px}.note{font-size:13px;color:#667085}a{color:#0f766e}
+.tool{display:block;text-decoration:none;color:inherit}.tool b{font-size:17px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<p><a href="index.html">← 도구 목록</a></p><h1>SVG 패턴 미리보기</h1><p class="sub">텍스트를 해시해 오프라인 SVG 패턴을 만듭니다. 실제 QR 인코딩이 아니며 스캔되지 않습니다.</p>
+<div class="card"><label for="text">패턴으로 만들 텍스트</label><input id="text" type="text" value="hello-2027"><div id="svgbox" style="margin-top:14px;text-align:center"></div><div class="result" id="result" aria-live="polite"></div></div>
+<p class="note">입력값은 이 브라우저에만 자동 저장됩니다. 외부 서버로 전송되지 않습니다.</p></main>
+<script>const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0};
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'0';
+const fmt2=n=>isFinite(n)?(Math.round(n*100)/100).toLocaleString('ko-KR'):'0';
+const KEY='webtools_'+location.pathname.split('/').pop();
+function save(){try{const o={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)o[e.id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(o).forEach(k=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}})}catch(e){}}
+document.addEventListener('input',()=>{save();if(typeof calc==='function')calc()});
+document.addEventListener('change',()=>{save();if(typeof calc==='function')calc()});
+
+function calc(){const t=$('text').value||'';let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}let seed=h>>>0;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};let cells='';const n=21,s=10;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const corner=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);let on=rand()>0.52;if(corner){const cx=x<7?x:x-(n-7),cy=y<7?y:y-(n-7);on=(cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4))}if(on)cells+='<rect x="'+x*s+'" y="'+y*s+'" width="'+s+'" height="'+s+'"/>'};$('svgbox').innerHTML='<svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="패턴 미리보기"><rect width="210" height="210" fill="#ffffff"/><g fill="#17202a">'+cells+'</g></svg>';$('result').textContent='주의: 이 이미지는 장식용 패턴 미리보기입니다. 실제 QR 코드가 아니므로 스캔·링크 이동이 되지 않습니다.'}
+restore();if(typeof calc==='function')calc();
+</script></body></html>

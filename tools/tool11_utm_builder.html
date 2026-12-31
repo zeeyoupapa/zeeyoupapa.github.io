@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UTM 링크 빌더</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
+@media(prefers-color-scheme:dark){body{background:#12161c;color:#eef2f6}.card{background:#1b222c!important;border-color:#2d3745!important}input,select,textarea{background:#12161c!important;color:#eef2f6!important;border-color:#3a4656!important}.result{background:#14251f!important}}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#667085;margin:0 0 18px}.card{background:#fff;border:1px solid #dde3ea;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}textarea{min-height:130px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#475569}
+.result{background:#ecfdf5;border-radius:12px;padding:14px;margin-top:16px;white-space:pre-line;font-size:16px}.big{font-size:30px;font-weight:800;text-align:center;padding:12px}.note{font-size:13px;color:#667085}a{color:#0f766e}
+.tool{display:block;text-decoration:none;color:inherit}.tool b{font-size:17px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<p><a href="index.html">← 도구 목록</a></p><h1>UTM 링크 빌더</h1><p class="sub">캠페인 파라미터가 붙은 링크를 만듭니다. 입력한 주소는 전송되지 않습니다.</p>
+<div class="card"><label for="base">기본 주소</label><input id="base" type="text" placeholder="example.com/landing"><div class="grid"><div><label for="source">utm_source</label><input id="source" type="text" value="instagram"></div><div><label for="medium">utm_medium</label><input id="medium" type="text" value="social"></div><div><label for="campaign">utm_campaign</label><input id="campaign" type="text" value="spring_event"></div><div><label for="content">utm_content (선택)</label><input id="content" type="text" value=""></div></div><button onclick="copyLink()">링크 복사</button><div class="result" id="result" aria-live="polite"></div></div>
+<p class="note">입력값은 이 브라우저에만 자동 저장됩니다. 외부 서버로 전송되지 않습니다.</p></main>
+<script>const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0};
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'0';
+const fmt2=n=>isFinite(n)?(Math.round(n*100)/100).toLocaleString('ko-KR'):'0';
+const KEY='webtools_'+location.pathname.split('/').pop();
+function save(){try{const o={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)o[e.id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(o).forEach(k=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}})}catch(e){}}
+document.addEventListener('input',()=>{save();if(typeof calc==='function')calc()});
+document.addEventListener('change',()=>{save();if(typeof calc==='function')calc()});
+
+function build(){const base=($('base').value||'').trim();const pairs=[['utm_source',$('source').value],['utm_medium',$('medium').value],['utm_campaign',$('campaign').value],['utm_content',$('content').value]].filter(p=>p[1]&&p[1].trim());if(!base)return '기본 주소를 입력하세요.';const sep=base.includes('?')?'&':'?';return base+sep+pairs.map(p=>p[0]+'='+encodeURIComponent(p[1].trim())).join('&')}
+function calc(){$('result').textContent=build()}
+function copyLink(){const t=build();if(navigator.clipboard)navigator.clipboard.writeText(t);$('result').textContent=t+'\n\n복사를 시도했습니다.'}
+restore();if(typeof calc==='function')calc();
+</script></body></html>

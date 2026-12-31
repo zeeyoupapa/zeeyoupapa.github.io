@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zeeyoupapa Storefront — Digital Templates &amp; Tools</title>
+<meta name="description" content="zeeyoupapa 디지털 템플릿 쇼룸 — 2027 급여·4대보험 계산기, 거래처 정산·미수금 관리 엑셀, 가족 캠핑 준비노트, 셀프 정리 전자책. 크몽(Kmong)에서 판매 중.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="zeeyoupapa Storefront">
+<meta property="og:description" content="2027 급여·4대보험 계산기, 미수금 관리 엑셀, 가족 캠핑 준비노트, 셀프 정리 전자책 — 크몽에서 판매 중">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+/* ============================================================
+   SITE_CONFIG — EDIT EXTERNAL URLS HERE ONLY (single place)
+   ------------------------------------------------------------
+   1) stores: marketplace shop URL per market.
+      kr = Kmong shop (confirmed), us = Gumroad shop (not open yet), jp = BOOTH shop (not open yet).
+   2) productLinks: optional direct product URL per product id.
+      A product link wins over the shop link.
+   3) Leave a value as "" and the buy button for that market
+      stays disabled with a "link coming soon" notice.
+   Do not add external URLs anywhere else in this site.
+   ============================================================ */
+window.SITE_CONFIG = {
+  brand: "zeeyoupapa",
+  /* stores: 판매 마켓 주소. kr = 크몽 공개 프로필(실제 확인됨).
+     us(Gumroad), jp(BOOTH)는 아직 판매 중이 아니어서 빈 값입니다. */
+  stores: {
+    kr: "https://kmong.com/@zeeyoupapa",
+    us: "",
+    jp: ""
+  },
+  /* productLinks: 크몽에서 실제 판매 중인 6개 서비스 직링크.
+     (2026-12-31 kmong.com/@zeeyoupapa 공개 페이지 및 각 gig 페이지에서 확인) */
+  productLinks: {
+    payroll_2027: "https://kmong.com/gig/1001840",
+    excel_functions_50: "https://kmong.com/gig/996786",
+    family_camping_notes_2027: "https://kmong.com/gig/996407",
+    receivable_automation_custom: "https://kmong.com/gig/996295",
+    receivables_all_in_one: "https://kmong.com/gig/996228",
+    demand_letter_ebook: "https://kmong.com/gig/976010"
+  }
+};
+</script>
+</head>
+<body>
+<a class="skip_link" href="#products">Skip to products</a>
+
+<header class="site_header">
+  <div class="wrap header_inner">
+    <a class="brand" href="#top" aria-label="zeeyoupapa storefront home">
+      <span class="brand_mark" aria-hidden="true">z</span>
+      <span class="brand_text">zeeyoupapa<small data-i18n="brand_sub">디지털 템플릿 쇼룸</small></span>
+    </a>
+    <nav class="main_nav" aria-label="Main">
+      <a href="#products" data-i18n="nav_products">상품</a>
+      <a href="tools/index.html" data-i18n="nav_tools">무료 도구</a>
+      <a href="#check" data-i18n="nav_check">구매 전 체크</a>
+      <a href="#faq" data-i18n="nav_faq">자주 묻는 질문</a>
+    </nav>
+    <div class="header_tools">
+      <div class="lang_switch" role="group" aria-label="Language">
+        <button type="button" class="lang_btn is_active" data-lang="ko">한국어</button>
+        <button type="button" class="lang_btn" data-lang="en">English</button>
+        <button type="button" class="lang_btn" data-lang="ja">日本語</button>
+      </div>
+      <button type="button" id="theme_btn" class="icon_btn" aria-label="Toggle dark mode" title="Dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button type="button" id="compare_open_btn" class="compare_btn">
+        <span data-i18n="compare">비교함</span>
+        <span id="compare_count" class="count_badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero_inner">
+      <div class="hero_copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow">크몽(Kmong) 공식 판매 중</p>
+        <h1 data-i18n="hero_title">숫자 정리는 파일 하나로 끝내세요</h1>
+        <p class="hero_lead" data-i18n="hero_lead">급여·4대보험 계산기, 미수금 관리 엑셀, 가족 캠핑 준비노트, 전자책까지 — 크몽에서 실제 판매 중인 6개 서비스입니다. 한국어·영어·일본어로 설명을 바꿔 볼 수 있습니다.</p>
+        <div class="hero_actions">
+          <a class="btn btn_primary" href="#products" data-i18n="hero_cta">상품 둘러보기</a>
+          <a class="btn btn_ghost" href="tools/index.html" data-i18n="hero_cta3">무료 계산기 19종</a>
+          <a class="btn btn_ghost" href="#check" data-i18n="hero_cta2">구매 전 체크</a>
+        </div>
+        <ul class="hero_points">
+          <li data-i18n="hero_p1">결제 후 바로 다운로드</li>
+          <li data-i18n="hero_p2">예제 데이터 포함</li>
+          <li data-i18n="hero_p3">모바일에서도 확인 가능</li>
+        </ul>
+      </div>
+      <div class="hero_panel" aria-hidden="true">
+        <div class="mock_card mock_a"><span>Excel</span><strong>2027 Budget</strong><div class="mock_bars"><i style="width:82%"></i><i style="width:58%"></i><i style="width:70%"></i></div></div>
+        <div class="mock_card mock_b"><span>PDF</span><strong>Checklist</strong><div class="mock_lines"><i></i><i></i><i></i></div></div>
+        <div class="mock_card mock_c"><span>Web App</span><strong>Calculator</strong><div class="mock_donut"></div></div>
+      </div>
+    </div>
+    <div class="wrap stat_row" id="stat_row"></div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section_head">
+        <div>
+          <h2 data-i18n="products_title">상품 목록</h2>
+          <p data-i18n="products_sub">카테고리를 고르거나 키워드로 바로 검색하세요. 비교함에 담으면 나란히 비교할 수 있습니다.</p>
+        </div>
+        <label class="sort_wrap">
+          <span data-i18n="sort_label">정렬</span>
+          <select id="sort_select">
+            <option value="featured" data-i18n="sort_featured">추천순</option>
+            <option value="price_asc" data-i18n="sort_price_asc">가격 낮은 순</option>
+            <option value="price_desc" data-i18n="sort_price_desc">가격 높은 순</option>
+            <option value="name" data-i18n="sort_name">이름순</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter_row" id="filter_row" role="group" aria-label="Category filter"></div>
+        <label class="search_box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search_input" autocomplete="off">
+          <button type="button" id="search_clear" class="search_clear" aria-label="Clear search" hidden>&times;</button>
+        </label>
+      </div>
+
+      <p class="result_meta" id="result_meta" role="status" aria-live="polite"></p>
+      <div class="product_grid" id="product_grid"></div>
+      <div class="empty_state" id="empty_state" hidden>
+        <h3 data-i18n="empty_title">검색 결과가 없습니다</h3>
+        <p data-i18n="empty_sub">키워드를 줄이거나 카테고리를 전체로 바꿔 보세요.</p>
+        <button type="button" class="btn btn_ghost" id="reset_btn" data-i18n="reset">필터 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section_alt" id="check">
+    <div class="wrap">
+      <div class="section_head">
+        <div>
+          <h2 data-i18n="check_title">구매 전 체크</h2>
+          <p data-i18n="check_sub">결제 전에 아래 네 가지만 확인하면 대부분의 문제를 피할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="check_grid" id="check_grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <div class="section_head">
+        <div>
+          <h2 data-i18n="faq_title">자주 묻는 질문</h2>
+          <p data-i18n="faq_sub">궁금한 항목을 눌러 펼쳐 보세요.</p>
+        </div>
+      </div>
+      <div class="faq_list" id="faq_list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site_footer">
+  <div class="wrap footer_inner">
+    <div>
+      <strong>zeeyoupapa</strong>
+      <p data-i18n="footer_note">디지털 파일 상품 쇼룸입니다. 구매와 결제는 크몽(Kmong) 페이지에서 진행됩니다.</p>
+    </div>
+    <nav class="footer_nav" aria-label="Footer">
+      <a href="#products" data-i18n="nav_products">상품</a>
+      <a href="tools/index.html" data-i18n="nav_tools">무료 도구</a>
+      <a href="#check" data-i18n="nav_check">구매 전 체크</a>
+      <a href="#faq" data-i18n="nav_faq">자주 묻는 질문</a>
+      <a href="#top" data-i18n="to_top">맨 위로</a>
+      <a href="#" id="profile_link" data-i18n="profile_link" target="_blank" rel="noopener noreferrer" hidden>크몽 프로필에서 전체 보기</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="compare_tray" id="compare_tray" hidden>
+  <div class="wrap tray_inner">
+    <div class="tray_items" id="tray_items"></div>
+    <div class="tray_actions">
+      <button type="button" class="btn btn_ghost btn_small" id="compare_clear_btn" data-i18n="compare_clear">비우기</button>
+      <button type="button" class="btn btn_primary btn_small" id="compare_view_btn" data-i18n="compare_view">비교하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal_backdrop" id="compare_modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="compare_modal_title">
+    <div class="modal_head">
+      <h2 id="compare_modal_title" data-i18n="compare_title">상품 비교</h2>
+      <button type="button" class="icon_btn" id="compare_close_btn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal_body" id="compare_body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/products.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인터벌/HIIT/웨이트 휴식 타이머</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
+@media(prefers-color-scheme:dark){body{background:#12161c;color:#eef2f6}.card{background:#1b222c!important;border-color:#2d3745!important}input,select,textarea{background:#12161c!important;color:#eef2f6!important;border-color:#3a4656!important}.result{background:#14251f!important}}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#667085;margin:0 0 18px}.card{background:#fff;border:1px solid #dde3ea;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}textarea{min-height:130px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#475569}
+.result{background:#ecfdf5;border-radius:12px;padding:14px;margin-top:16px;white-space:pre-line;font-size:16px}.big{font-size:30px;font-weight:800;text-align:center;padding:12px}.note{font-size:13px;color:#667085}a{color:#0f766e}
+.tool{display:block;text-decoration:none;color:inherit}.tool b{font-size:17px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<p><a href="index.html">← 도구 목록</a></p><h1>인터벌/HIIT/웨이트 휴식 타이머</h1><p class="sub">운동·휴식 라운드를 반복하고 단계 전환 시 비프음을 냅니다.</p>
+<div class="card"><div class="grid"><div><label for="work">운동 시간 (초)</label><input id="work" type="number" value="40" ></div><div><label for="rest">휴식 시간 (초)</label><input id="rest" type="number" value="20" ></div><div><label for="rounds">라운드 수</label><input id="rounds" type="number" value="8" ></div></div><div class="big" id="display">준비</div><button onclick="startTimer()">시작</button><button class="secondary" onclick="stopTimer()">정지</button><button class="secondary" onclick="resetTimer()">초기화</button><div class="result" id="result" aria-live="polite"></div></div>
+<p class="note">입력값은 이 브라우저에만 자동 저장됩니다. 외부 서버로 전송되지 않습니다.</p></main>
+<script>const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0};
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'0';
+const fmt2=n=>isFinite(n)?(Math.round(n*100)/100).toLocaleString('ko-KR'):'0';
+const KEY='webtools_'+location.pathname.split('/').pop();
+function save(){try{const o={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.id)o[e.id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(o).forEach(k=>{const e=$(k);if(e){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}})}catch(e){}}
+document.addEventListener('input',()=>{save();if(typeof calc==='function')calc()});
+document.addEventListener('change',()=>{save();if(typeof calc==='function')calc()});
+
+let timer=null,phase='work',left=0,round=1;
+function beep(f){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f||880;g.gain.value=0.15;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.25)}catch(e){}}
+function show(){$('display').textContent=(phase==='work'?'운동 ':'휴식 ')+round+'라운드 · '+left+'초'}
+function calc(){$('result').textContent='총 시간: '+fmt((num('work')+num('rest'))*num('rounds'))+'초 (마지막 휴식 포함 기준)'}
+function startTimer(){if(timer)return;if(left<=0){phase='work';round=1;left=Math.max(1,Math.round(num('work')))}beep(880);show();timer=setInterval(()=>{left--;if(left<=0){beep(phase==='work'?660:990);if(phase==='work'){phase='rest';left=Math.max(1,Math.round(num('rest')))}else{if(round>=Math.max(1,Math.round(num('rounds')))){stopTimer();$('display').textContent='완료!';beep(1320);return}round++;phase='work';left=Math.max(1,Math.round(num('work')))}}show()},1000)}
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function resetTimer(){stopTimer();left=0;round=1;phase='work';$('display').textContent='준비'}
+restore();if(typeof calc==='function')calc();
+</script></body></html>

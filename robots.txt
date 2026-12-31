@@ -1,0 +1,5 @@
+# robots.txt for the zeeyoupapa storefront (GitHub Pages).
+User-agent: *
+Allow: /
+
+Sitemap: https://zeeyoupapa.github.io/sitemap.xml
