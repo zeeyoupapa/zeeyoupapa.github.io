@@ -229,3 +229,10 @@ html[data-theme="dark"] .card.cat_b2b .card_visual{background:linear-gradient(13
   html{scroll-behavior:auto}
   .btn,.card{transition:none}
 }
+
+/* hub banner */
+.hub_banner{padding:28px 0 0}
+.hub_banner_link{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s ease}
+.hub_banner_link:hover{transform:translateY(-2px)}
+.hub_banner img{display:block;max-width:100%;height:auto;border-radius:12px}
+@media (max-width:640px){.hub_banner{padding:20px 0 0}}
